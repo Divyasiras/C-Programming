@@ -1,13 +1,19 @@
 
-class Solution:
-    def longestCommonPrefix(self, strs: List[str]) -> str:
-        prefix = strs[0]
+#include <stdio.h>
+#include <string.h>
 
-        for i in range(1, len(strs)):
-            while not strs[i].startswith(prefix):
-                prefix = prefix[:-1]
+char* longestCommonPrefix(char** strs, int strsSize) {
+    char* prefix = strs[0];
 
-                if prefix == "":
-                    return ""
+    for (int i = 1; i < strsSize; i++) {
+        while (strncmp(strs[i], prefix, strlen(prefix)) != 0) {
+            prefix[strlen(prefix) - 1] = '\0';
 
-        return prefix
+            if (strlen(prefix) == 0) {
+                return "";
+            }
+        }
+    }
+
+    return prefix;
+}
