@@ -2,7 +2,7 @@
 
 
 
-struct Hello
+struct Hello 
 {
     int no;
     float marks;
